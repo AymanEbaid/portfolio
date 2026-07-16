@@ -1,0 +1,65 @@
+---
+title: "React Server Components in the Real World: Lessons Learned"
+excerpt: "Practical insights from migrating a large-scale application to RSC, including pitfalls, performance trade-offs, and team-level implementation lessons."
+date: "2024-01-08"
+category: "React"
+tags: ["React", "RSC", "Performance", "Frontend Architecture"]
+featured: true
+---
+
+React Server Components promise a cleaner separation between server and client concerns, but the real-world story is more nuanced than the demos suggest. After working through production constraints, a few lessons became very clear.
+
+## What RSC Improves Immediately
+
+The biggest win is reducing unnecessary client-side JavaScript. Components that only fetch and render data no longer need to ship logic to the browser. That improves initial load performance and makes the component tree easier to reason about.
+
+In practice, RSC helps most when:
+
+- The page is content-heavy
+- Data fetching is server-first by nature
+- Interactivity is limited to specific islands
+- SEO and first render speed matter
+
+## Where Teams Usually Struggle
+
+The biggest confusion is not technical, it is architectural. Teams often blur the line between server components and client components too early.
+
+Common mistakes include:
+
+- Moving too much UI into client components
+- Passing overly large props across the server/client boundary
+- Using client state where URL or server state would be more honest
+- Treating RSC as a magic performance switch instead of a composition model
+
+## A Better Mental Model
+
+A useful rule is:
+
+- Server components load data and define structure
+- Client components handle interaction
+- Shared UI should remain simple unless it truly needs browser APIs
+
+That keeps boundaries clear and prevents accidental over-hydration.
+
+## Performance Wins We Actually Saw
+
+The strongest improvements usually came from three things:
+
+- Smaller client bundles
+- Faster first render for content pages
+- Simpler data loading without duplicated fetch logic
+
+RSC is especially effective when paired with careful component splitting. The goal is not to eliminate client components, but to make them intentional.
+
+## The Real Trade-Off
+
+RSC introduces a different way of thinking about composition. That means onboarding cost for the team. Debugging can also feel unfamiliar at first, especially when logic crosses rendering boundaries.
+
+So the question is not "Should everything use RSC?"
+The better question is "Which parts truly benefit from staying on the server?"
+
+## Conclusion
+
+React Server Components work best when used with discipline. They are not a replacement for good architecture, but they do reward teams that keep data loading, rendering, and interactivity clearly separated.
+
+Start small, keep boundaries explicit, and optimize for clarity before cleverness.
