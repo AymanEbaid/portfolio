@@ -1,3 +1,4 @@
+import { AuthorityBar } from "@/components/pages/baccalaureate/AuthorityBar";
 import { BacCta } from "@/components/pages/baccalaureate/bac-cta";
 import { BacFaq } from "@/components/pages/baccalaureate/bac-faq";
 import { BacHero } from "@/components/pages/baccalaureate/bac-hero";
@@ -23,15 +24,26 @@ export default function BaccalaureateProgrammingPage() {
       <Navbar />
       <main dir="rtl" className="relative overflow-hidden text-right">
         <BacHero />
+
+        <AuthorityBar />
+
         <KeyHighlights />
+
         <SubjectIntro />
-        <CourseFeatures />
+
         <TargetGrades />
+
         <TeachingMethod />
+
+        <CourseFeatures />
+
         <InstructorSection />
-        <BacFaq />
-        <BacCta />
+
         <LocationSection />
+
+        <BacFaq />
+
+        <BacCta />
       </main>
       <Footer />
     </>
