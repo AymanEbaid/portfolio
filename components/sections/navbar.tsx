@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { PRIMARY_NAV_LINKS, TEACHING_LINKS } from "@/lib/constants";
+import { AiCourseNavLink } from "@/components/ai-course/ai-course-nav-link";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -56,6 +57,8 @@ export function Navbar() {
               <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
+
+          <AiCourseNavLink />
 
           <div
             className="relative"
@@ -177,6 +180,8 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+
+              <AiCourseNavLink variant="mobile" onClick={() => setIsMobileMenuOpen(false)} />
 
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
