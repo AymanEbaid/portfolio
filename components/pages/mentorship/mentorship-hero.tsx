@@ -46,7 +46,7 @@ export function MentorshipHero() {
         >
           <motion.div variants={itemVariants}>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-              <Sparkles className="h-4 w-4" />
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
               {mentorshipHero.badge}
             </span>
           </motion.div>
@@ -76,7 +76,7 @@ export function MentorshipHero() {
             >
               <Link href="/#contact">
                 {mentorshipHero.primaryCta}
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight aria-hidden="true" className="ml-2 h-5 w-5" />
               </Link>
             </Button>
             <Button
@@ -87,7 +87,7 @@ export function MentorshipHero() {
             >
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 {mentorshipHero.secondaryCta}
-                <MessageCircle className="ml-2 h-5 w-5" />
+                <MessageCircle aria-hidden="true" className="ml-2 h-5 w-5" />
               </a>
             </Button>
           </motion.div>

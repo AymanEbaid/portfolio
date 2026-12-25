@@ -32,7 +32,11 @@ const itemVariants: Variants = {
 // العنصر البصري الذكي مدمج أو مستدعى هنا
 function HeroVisual() {
   return (
-    <div className="relative w-full max-w-[480px] mx-auto lg:mr-auto lg:ml-0 px-2 py-6 select-none font-mono text-left" dir="ltr">
+    <div
+      aria-hidden="true"
+      className="relative w-full max-w-[480px] mx-auto lg:mr-auto lg:ml-0 px-2 pt-10 pb-10 select-none font-mono text-left"
+      dir="ltr"
+    >
       {/* هالة إضاءة خلفية خفيفة */}
       <div className="absolute inset-0 bg-primary/5 rounded-full blur-3xl -z-10" />
 
@@ -44,7 +48,7 @@ function HeroVisual() {
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full bg-destructive/60" />
             <div className="w-3 h-3 rounded-full bg-amber-500/60" />
-            <div className="w-3 h-3 rounded-full bg-success/60" />
+            <div className="w-3 h-3 rounded-full bg-emerald-500/60" />
           </div>
           <div className="text-xs text-muted-foreground flex items-center gap-1">
             <Terminal className="w-3.5 h-3.5" />
@@ -59,7 +63,7 @@ function HeroVisual() {
             <span className="text-blue-400">learnProgramming</span>
             <span className="text-foreground">() &#123;</span>
           </div>
-          <div className="pl-6 text-muted-foreground/60">
+          <div className="pl-6 text-muted-foreground">
             <span className="text-amber-400">// أنا فاهم البرمجة مش حافظها</span>
           </div>
           <div className="pl-6">
@@ -80,7 +84,7 @@ function HeroVisual() {
       </div>
 
       {/* الكروت العائمة المحيطة المحاكية لعناصر المنهج */}
-      <div className="absolute -top-1 -right-2 bg-popover/90 border border-border/60 shadow-xl px-3.5 py-2 rounded-xl flex items-center gap-2.5 animate-bounce [animation-duration:4s]">
+      <div className="absolute top-0 -right-2 bg-popover/90 border border-border/60 shadow-xl px-3.5 py-2 rounded-xl flex items-center gap-2.5 animate-bounce motion-reduce:animate-none [animation-duration:4s]">
         <Braces className="w-4 h-4 text-primary" />
         <div className="flex flex-col text-right" dir="rtl">
           <span className="text-xs font-bold text-foreground">المنطق البرمجي</span>
@@ -88,7 +92,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div className="absolute -bottom-3 left-4 bg-popover/90 border border-border/60 shadow-xl px-3.5 py-2 rounded-xl flex items-center gap-2.5 animate-bounce [animation-duration:5s]">
+      <div className="absolute bottom-0 left-4 bg-popover/90 border border-border/60 shadow-xl px-3.5 py-2 rounded-xl flex items-center gap-2.5 animate-bounce motion-reduce:animate-none [animation-duration:5s]">
         <Cpu className="w-4 h-4 text-primary" />
         <div className="flex flex-col text-right" dir="rtl">
           <span className="text-xs font-bold text-foreground">الذكاء الاصطناعي</span>
@@ -119,7 +123,7 @@ export function BacHero() {
             
             <motion.div variants={itemVariants}>
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                <Sparkles className="h-4 w-4" />
+                <Sparkles aria-hidden="true" className="h-4 w-4" />
                 {bacHero.badge}
               </span>
             </motion.div>
@@ -149,7 +153,7 @@ export function BacHero() {
               >
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
                   <span>{bacHero.primaryCta}</span>
-                  <MessageCircle className="ml-2 h-5 w-5 shrink-0" />
+                  <MessageCircle aria-hidden="true" className="ml-2 h-5 w-5 shrink-0" />
                 </a>
               </Button>
               <Button
@@ -160,7 +164,7 @@ export function BacHero() {
               >
                 <a href={`tel:${PHONE_NUMBER}`} className="flex items-center justify-center">
                   <span>{bacHero.secondaryCta}</span>
-                  <Phone className="ml-2 h-5 w-5 shrink-0" />
+                  <Phone aria-hidden="true" className="ml-2 h-5 w-5 shrink-0" />
                 </a>
               </Button>
             </motion.div>

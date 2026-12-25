@@ -51,7 +51,7 @@ const roleHighlights = [
 
 export function AboutMe() {
   return (
-    <section id="about" className="relative py-24 md:py-32">
+    <section id="about" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-0 top-1/4 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
@@ -92,7 +92,7 @@ export function AboutMe() {
                 About Me
               </span>
               
-              <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              <h2 className="max-w-3xl text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 I build production-ready Laravel & React applications and help developers grow through practical mentorship.
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -121,7 +121,7 @@ export function AboutMe() {
                   className="group rounded-2xl border border-border/50 bg-card/30 p-5 transition-all duration-300 hover:border-primary/30 hover:bg-card/50"
                 >
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
-                    <item.icon className="h-5 w-5" />
+                    <item.icon aria-hidden="true" className="h-5 w-5" />
                   </div>
                   <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

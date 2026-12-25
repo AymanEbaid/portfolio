@@ -69,7 +69,7 @@ export function ProgramAbout() {
                 className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card/35 p-6 transition-all duration-300 hover:border-primary/30 hover:bg-card/55"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
-                  <Icon className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <h3 className="text-xl font-semibold text-foreground">{pillar.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -77,7 +77,7 @@ export function ProgramAbout() {
                 </p>
                 <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">
                   <span>Built for real progress</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </div>
               </motion.div>
             );

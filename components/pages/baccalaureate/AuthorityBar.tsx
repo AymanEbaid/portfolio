@@ -8,7 +8,7 @@ export function AuthorityBar() {
           
           {/* الوظيفة الحالية */}
           <div className="flex items-center gap-2.5 font-medium">
-            <Briefcase className="h-5 w-5 text-primary shrink-0" />
+            <Briefcase aria-hidden="true" className="h-5 w-5 text-primary shrink-0" />
             <span className="text-foreground/90">مهندس برمجيات </span>
           </div>
 
@@ -17,7 +17,7 @@ export function AuthorityBar() {
 
           {/* الخبرة التدريبية الحالية */}
           <div className="flex items-center gap-2.5 text-center md:text-right font-medium">
-            <GraduationCap className="h-5 w-5 text-primary shrink-0" />
+            <GraduationCap aria-hidden="true" className="h-5 w-5 text-primary shrink-0" />
             <span>
               Full Stack Instructor في <span className="font-bold text-foreground">AMIT Academy</span>
             </span>
@@ -28,7 +28,7 @@ export function AuthorityBar() {
 
           {/* طبيعة ومكان الحضور */}
           <div className="flex items-center gap-2.5 font-medium">
-            <MapPin className="h-5 w-5 text-primary shrink-0" />
+            <MapPin aria-hidden="true" className="h-5 w-5 text-primary shrink-0" />
             <span className="text-foreground/95">شرح حضوري لطلاب أولى وتانية ثانوي في إدكو</span>
           </div>
 

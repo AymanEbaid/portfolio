@@ -38,7 +38,7 @@ export function MentorshipCta() {
               >
                 <Link href="/#contact">
                   Book Free Session
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight aria-hidden="true" className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button
@@ -49,7 +49,7 @@ export function MentorshipCta() {
               >
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   Message Me on WhatsApp
-                  <MessageCircle className="ml-2 h-5 w-5" />
+                  <MessageCircle aria-hidden="true" className="ml-2 h-5 w-5" />
                 </a>
               </Button>
             </div>

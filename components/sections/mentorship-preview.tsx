@@ -49,7 +49,7 @@ const mentorshipSignals = [
 
 export function MentorshipPreview() {
   return (
-    <section id="mentorship-preview" className="relative py-24 md:py-32">
+    <section id="mentorship-preview" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/4 top-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
@@ -66,7 +66,7 @@ export function MentorshipPreview() {
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
             Private Mentorship
           </span>
-          <h2 className="mx-auto max-w-4xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto max-w-4xl text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             Learn Full Stack Development with
             {" "}
             <span className="text-gradient">Real-World Guidance</span>
@@ -99,7 +99,7 @@ export function MentorshipPreview() {
                     key={item.label}
                     className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-foreground"
                   >
-                    <item.icon className="h-4 w-4 text-primary" />
+                    <item.icon aria-hidden="true" className="h-4 w-4 text-primary" />
                     <span>{item.label}</span>
                   </div>
                 ))}
@@ -131,22 +131,22 @@ export function MentorshipPreview() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-primary text-primary-foreground glow hover:bg-primary/90"
+                  className="min-h-11 bg-primary text-primary-foreground glow hover:bg-primary/90"
                 >
                   <Link href="/fullstack-mentorship">
                     View Mentorship Program
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-border bg-transparent hover:bg-secondary/50"
+                  className="min-h-11 border-border bg-transparent hover:bg-secondary/50"
                 >
                   <Link href="/#contact">
                     Contact Me About Mentorship
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </div>
@@ -170,10 +170,10 @@ export function MentorshipPreview() {
               >
                 <div className="mb-4 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    {index === 0 && <Code2 className="h-5 w-5" />}
-                    {index === 1 && <BookOpenCheck className="h-5 w-5" />}
-                    {index === 2 && <BriefcaseBusiness className="h-5 w-5" />}
-                    {index === 3 && <GraduationCap className="h-5 w-5" />}
+                    {index === 0 && <Code2 aria-hidden="true" className="h-5 w-5" />}
+                    {index === 1 && <BookOpenCheck aria-hidden="true" className="h-5 w-5" />}
+                    {index === 2 && <BriefcaseBusiness aria-hidden="true" className="h-5 w-5" />}
+                    {index === 3 && <GraduationCap aria-hidden="true" className="h-5 w-5" />}
                   </div>
                   <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
                 </div>

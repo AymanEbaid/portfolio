@@ -31,7 +31,7 @@ export function LocationSection() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <MapPin className="h-5 w-5" />
+                <MapPin aria-hidden="true" className="h-5 w-5" />
               </div>
               <h3 className="font-semibold text-foreground">مكان واضح ومباشر</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -41,10 +41,11 @@ export function LocationSection() {
 
             <a
               href={`tel:${PHONE_NUMBER}`}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-primary/30 hover:bg-white/[0.05]"
+              aria-label={`استفسار مباشر — ${PHONE_NUMBER}`}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-primary/30 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Phone className="h-5 w-5" />
+                <Phone aria-hidden="true" className="h-5 w-5" />
               </div>
               <h3 className="font-semibold text-foreground">استفسار مباشر</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

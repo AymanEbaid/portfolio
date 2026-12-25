@@ -1,16 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type FocusEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { PRIMARY_NAV_LINKS, TEACHING_LINKS } from "@/lib/constants";
 
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const focusRingInset =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary";
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isTeachingOpen, setIsTeachingOpen] = useState(false);
+  const teachingMenuRef = useRef<HTMLDivElement>(null);
+  const openedTeachingByHoverRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,6 +29,26 @@ export function Navbar() {
 
   // حذفنا الـ useEffect الخاص بـ handleKeyDown (⌘K) لأنه ملوش لازمة حالياً
 
+  useEffect(() => {
+    if (!isMobileMenuOpen && !isTeachingOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        setIsTeachingOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen, isTeachingOpen]);
+
+  const handleTeachingBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!teachingMenuRef.current?.contains(event.relatedTarget as Node | null)) {
+      setIsTeachingOpen(false);
+    }
+  };
+
   return (
     <motion.header
       initial={{ y: -100 }}
@@ -31,9 +58,12 @@ export function Navbar() {
         isScrolled ? "glass py-3" : "py-5 bg-transparent"
       }`}
     >
-      <nav className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Primary"
+        className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
         {/* Logo */}
-        <Link href="/" className="relative group">
+        <Link href="/" className={`relative group rounded-md ${focusRing}`}>
           <motion.span
             className="text-xl font-bold tracking-tight"
             whileHover={{ scale: 1.02 }}
@@ -50,7 +80,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="group relative text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              className={`group relative rounded-sm text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground ${focusRing}`}
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-hover:w-full" />
@@ -58,18 +88,34 @@ export function Navbar() {
           ))}
 
           <div
+            ref={teachingMenuRef}
             className="relative"
-            onMouseEnter={() => setIsTeachingOpen(true)}
-            onMouseLeave={() => setIsTeachingOpen(false)}
+            onMouseEnter={() => {
+              openedTeachingByHoverRef.current = true;
+              setIsTeachingOpen(true);
+            }}
+            onMouseLeave={() => {
+              openedTeachingByHoverRef.current = false;
+              setIsTeachingOpen(false);
+            }}
+            onBlur={handleTeachingBlur}
           >
             <button
               type="button"
-              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              className={`flex items-center gap-1 rounded-md text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground ${focusRing}`}
               aria-expanded={isTeachingOpen}
-              onClick={() => setIsTeachingOpen((prev) => !prev)}
+              aria-controls="teaching-menu"
+              onClick={() => {
+                if (openedTeachingByHoverRef.current) {
+                  openedTeachingByHoverRef.current = false;
+                  return;
+                }
+                setIsTeachingOpen((prev) => !prev);
+              }}
             >
               Teaching
               <ChevronDown
+                aria-hidden="true"
                 className={`h-4 w-4 transition-transform duration-200 ${
                   isTeachingOpen ? "rotate-180" : ""
                 }`}
@@ -79,6 +125,7 @@ export function Navbar() {
             <AnimatePresence>
               {isTeachingOpen && (
                 <motion.div
+                  id="teaching-menu"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
@@ -107,7 +154,7 @@ export function Navbar() {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="block rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-white/[0.03]"
+                        className={`block rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-white/[0.03] ${focusRingInset}`}
                         onClick={() => setIsTeachingOpen(false)}
                       >
                         <div className="flex items-center justify-between gap-3">
@@ -134,7 +181,7 @@ export function Navbar() {
           {/* CTA Button */}
           <Button
             asChild
-            className="magnetic-btn bg-primary hover:bg-primary/90 text-primary-foreground font-medium px-6 glow"
+            className="magnetic-btn h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium px-6 glow"
           >
             <Link href="/#contact">Start a Project</Link>
           </Button>
@@ -142,11 +189,18 @@ export function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className={`-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-foreground md:hidden ${focusRing}`}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-menu"
         >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isMobileMenuOpen ? (
+            <X aria-hidden="true" className="w-6 h-6" />
+          ) : (
+            <Menu aria-hidden="true" className="w-6 h-6" />
+          )}
         </button>
       </nav>
 
@@ -154,11 +208,12 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-            className="md:hidden glass border-t border-border/50"
+            className="md:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border/50 bg-card/95 backdrop-blur-xl"
           >
             <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
               {PRIMARY_NAV_LINKS.map((link, index) => (
@@ -170,7 +225,7 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className="block py-2 text-lg text-muted-foreground transition-colors hover:text-foreground"
+                    className={`block rounded-xl px-2 py-3 text-lg text-muted-foreground transition-colors hover:text-foreground ${focusRing}`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.label}
@@ -207,7 +262,7 @@ export function Navbar() {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="block rounded-xl border border-white/5 p-3 transition-colors duration-200 hover:bg-white/[0.03]"
+                        className={`block rounded-xl border border-white/5 p-3 transition-colors duration-200 hover:bg-white/[0.03] ${focusRingInset}`}
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         <div className="flex items-center justify-between gap-3">
@@ -232,7 +287,7 @@ export function Navbar() {
               >
                 <Button
                   asChild
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium glow"
+                  className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium glow"
                 >
                   <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>
                     Start a Project

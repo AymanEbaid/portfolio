@@ -78,7 +78,7 @@ const itemVariants = {
 
 export function Services() {
   return (
-    <section id="services" className="relative py-24 md:py-32">
+    <section id="services" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
@@ -91,7 +91,7 @@ export function Services() {
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
             Services
           </span>
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
 Digital Products Built Around Your Business Goals
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
@@ -123,7 +123,7 @@ Digital Products Built Around Your Business Goals
               <div className="relative z-10">
                 {/* Icon */}
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
-                  <service.icon className="h-6 w-6" />
+                  <service.icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
                 {/* Title */}
@@ -151,10 +151,11 @@ Digital Products Built Around Your Business Goals
                 {/* Hover Arrow */}
                 <Link
                   href="/#contact"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary opacity-0 transition-all duration-300 group-hover:opacity-100"
+                  aria-label={`Discuss your idea for ${service.title}`}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary transition-all duration-300 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 md:focus-visible:opacity-100"
                 >
                   <span>Discuss Your Idea</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </motion.div>

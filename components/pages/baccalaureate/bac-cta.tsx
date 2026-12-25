@@ -37,7 +37,7 @@ export function BacCta() {
               >
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   {bacFinalCta.primaryCta}
-                  <MessageCircle className="mr-2 h-5 w-5" />
+                  <MessageCircle aria-hidden="true" className="mr-2 h-5 w-5" />
                 </a>
               </Button>
               <Button
@@ -48,7 +48,7 @@ export function BacCta() {
               >
                 <a href={`tel:${PHONE_NUMBER}`}>
                   {bacFinalCta.secondaryCta}
-                  <Phone className="mr-2 h-5 w-5" />
+                  <Phone aria-hidden="true" className="mr-2 h-5 w-5" />
                 </a>
               </Button>
             </div>
