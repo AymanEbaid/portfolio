@@ -60,7 +60,7 @@ export function LearningRoadmap() {
               >
                 <div className="relative hidden md:flex md:flex-col md:items-center">
                   <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary bg-background">
-                    <Icon className="h-6 w-6 text-primary" />
+                    <Icon aria-hidden="true" className="h-6 w-6 text-primary" />
                   </div>
                   {index < mentorshipRoadmap.length - 1 && (
                     <div className="absolute left-1/2 top-14 h-[calc(100%+2rem)] w-px -translate-x-1/2 bg-border/50">
@@ -72,7 +72,7 @@ export function LearningRoadmap() {
                 <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card/30 p-6 transition-all duration-300 hover:border-primary/30 hover:bg-card/50 md:p-8">
                   <div className="mb-4 flex items-center gap-4 md:hidden">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background">
-                      <Icon className="h-5 w-5 text-primary" />
+                      <Icon aria-hidden="true" className="h-5 w-5 text-primary" />
                     </div>
                     <span className="text-sm font-medium text-primary">
                       Step {step.step}

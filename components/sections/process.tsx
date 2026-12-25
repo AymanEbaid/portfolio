@@ -100,7 +100,7 @@ function ProcessStep({
           style={{ scale: dotScale, opacity: dotOpacity }}
           className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary bg-background"
         >
-          <step.icon className="h-6 w-6 text-primary" />
+          <step.icon aria-hidden="true" className="h-6 w-6 text-primary" />
         </motion.div>
 
         {/* Line */}
@@ -119,7 +119,7 @@ function ProcessStep({
         {/* Mobile Icon */}
         <div className="mb-4 flex items-center gap-4 md:hidden">
           <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background">
-            <step.icon className="h-5 w-5 text-primary" />
+            <step.icon aria-hidden="true" className="h-5 w-5 text-primary" />
           </div>
           <span className="text-sm font-medium text-primary">{step.number}</span>
         </div>
@@ -141,7 +141,7 @@ function ProcessStep({
 
         {/* Deliverables */}
         <div className="space-y-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground/70">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Deliverables
           </span>
           <div className="flex flex-wrap gap-2">
@@ -165,7 +165,7 @@ function ProcessStep({
 
 export function Process() {
   return (
-    <section id="process" className="relative py-24 md:py-32">
+    <section id="process" className="relative scroll-mt-24 py-24 md:py-32">
       {/* Background Elements */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/5 blur-[128px]" />
@@ -184,7 +184,7 @@ export function Process() {
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
             Process
           </span>
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
             How We Work Together
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
@@ -215,10 +215,10 @@ export function Process() {
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Start Your Project
-            <Rocket className="h-4 w-4" />
+            <Rocket aria-hidden="true" className="h-4 w-4" />
           </a>
         </motion.div>
       </div>

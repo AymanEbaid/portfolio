@@ -47,7 +47,7 @@ export function SubjectIntro() {
                     className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
+                      <Icon aria-hidden="true" className="h-5 w-5" />
                     </div>
                     <span className="font-medium text-foreground">{item}</span>
                   </div>

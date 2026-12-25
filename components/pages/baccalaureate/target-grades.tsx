@@ -36,7 +36,7 @@ export function TargetGrades() {
               <div className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full bg-primary/5 blur-2xl transition-all duration-300 group-hover:bg-primary/10" />
               <div className="relative z-10">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <GraduationCap className="h-5 w-5" />
+                  <GraduationCap aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <h3 className="text-2xl font-semibold text-foreground">{grade.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted-foreground">

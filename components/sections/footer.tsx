@@ -31,7 +31,10 @@ export function Footer() {
             viewport={{ once: true }}
             className="flex flex-col items-center gap-4 lg:items-start"
           >
-            <Link href="/" className="text-xl font-bold tracking-tight">
+            <Link
+              href="/"
+              className="rounded-md text-xl font-bold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
             <span className="text-foreground">Ayman</span>
             <span className="text-primary"> Mohamed</span>
             </Link>
@@ -44,6 +47,7 @@ export function Footer() {
 
           {/* Navigation */}
           <motion.nav
+            aria-label="Footer"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -54,12 +58,12 @@ export function Footer() {
               <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Explore
               </h3>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 {FOOTER_LINKS.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex min-h-9 items-center justify-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:justify-start"
                   >
                     {link.label}
                   </Link>
@@ -71,16 +75,16 @@ export function Footer() {
               <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Teaching
               </h3>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 {TEACHING_LINKS.map((link) => (
                   <div key={link.href} className="text-sm text-muted-foreground">
                     <div className="flex items-center justify-center gap-2 sm:justify-start">
                       {link.comingSoon ? (
-                        <span>{link.label}</span>
+                        <span className="inline-flex min-h-9 items-center">{link.label}</span>
                       ) : (
                         <Link
                           href={link.href}
-                          className="transition-colors hover:text-foreground"
+                          className="inline-flex min-h-9 items-center rounded-md px-1 -mx-1 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
                           {link.label}
                         </Link>
@@ -91,7 +95,7 @@ export function Footer() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground/80">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {link.description}
                     </p>
                   </div>
@@ -113,10 +117,10 @@ export function Footer() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-white/[0.02] text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
-                aria-label={social.name}
+                className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/5 bg-white/[0.02] text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                aria-label={`${social.name} (opens in new tab)`}
               >
-                <social.icon className="h-4 w-4" />
+                <social.icon aria-hidden="true" className="h-4 w-4" />
               </a>
             ))}
           </motion.div>

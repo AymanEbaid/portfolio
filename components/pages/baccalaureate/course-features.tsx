@@ -57,7 +57,7 @@ export function CourseFeatures() {
                 className="group rounded-2xl border border-border/50 bg-card/35 p-5 transition-all duration-300 hover:border-primary/30 hover:bg-card/55"
               >
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground">{feature}</h3>
               </motion.div>

@@ -70,7 +70,7 @@ export function InstructorSection() {
               >
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   تواصل على واتساب
-                  <MessageCircle className="mr-2 h-5 w-5" />
+                  <MessageCircle aria-hidden="true" className="mr-2 h-5 w-5" />
                 </a>
               </Button>
             </div>

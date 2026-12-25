@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -48,19 +48,26 @@ const floatingVariants = {
 };
 
 export function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative min-h-screen flex flex-col overflow-hidden pt-20">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40" />
       <div className="absolute inset-0 bg-radial-gradient" />
       
       {/* Animated gradient orbs */}
       <motion.div
+        aria-hidden="true"
         className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.5, 0.3],
+              }
+        }
         transition={{
           duration: 8,
           repeat: Infinity,
@@ -68,11 +75,16 @@ export function Hero() {
         }}
       />
       <motion.div
+        aria-hidden="true"
         className="absolute bottom-1/4 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1.2, 1, 1.2],
-          opacity: [0.2, 0.4, 0.2],
-        }}
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                scale: [1.2, 1, 1.2],
+                opacity: [0.2, 0.4, 0.2],
+              }
+        }
         transition={{
           duration: 10,
           repeat: Infinity,
@@ -80,12 +92,12 @@ export function Hero() {
         }}
       />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container relative z-10 mx-auto flex flex-1 items-center px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl mx-auto text-center"
+          className="mx-auto w-full max-w-4xl text-center"
         >
           {/* Status Badge */}
           <motion.div variants={itemVariants} className="mb-8">
@@ -93,10 +105,11 @@ export function Hero() {
               href="https://wa.me/201228805144"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-sm text-green-400 transition-all hover:bg-green-500/20 hover:border-green-500/30"
+              aria-label="Available for new projects on WhatsApp (opens in new tab)"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-sm text-green-400 transition-all hover:bg-green-500/20 hover:border-green-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+              <span aria-hidden="true" className="relative flex h-2 w-2">
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
               Available for new projects
@@ -138,7 +151,7 @@ export function Hero() {
             >
               <Link href="#contact">
                 Start a Project
-                <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight aria-hidden="true" className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
             <Button
@@ -161,7 +174,7 @@ export function Hero() {
             </p>
             <motion.div
               variants={floatingVariants}
-              animate="animate"
+              animate={shouldReduceMotion ? undefined : "animate"}
               className="flex flex-wrap items-center justify-center gap-3"
             >
               {techStack.map((tech, index) => (
@@ -189,23 +202,25 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="flex flex-col items-center gap-2 text-muted-foreground"
-          >
-            <span className="text-xs uppercase tracking-wider">Scroll</span>
-            <ChevronDown className="w-5 h-5" />
-          </motion.div>
-        </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+        className="pointer-events-none relative z-10 flex justify-center pb-6 pt-4"
+      >
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center gap-2 text-muted-foreground"
+        >
+          <span className="text-xs uppercase tracking-wider">Scroll</span>
+          <ChevronDown aria-hidden="true" className="w-5 h-5" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

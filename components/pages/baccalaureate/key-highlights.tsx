@@ -26,7 +26,7 @@ export function KeyHighlights() {
                 className="glass rounded-2xl border border-border/50 bg-card/35 p-5"
               >
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <p className="text-sm font-medium leading-relaxed text-foreground sm:text-base">
                   {item}

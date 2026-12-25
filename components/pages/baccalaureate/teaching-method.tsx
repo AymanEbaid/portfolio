@@ -48,10 +48,10 @@ export function TeachingMethod() {
               >
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
+                    <Icon aria-hidden="true" className="h-5 w-5" />
                   </div>
                   {index < bacTeachingMethod.length - 1 && (
-                    <ArrowLeft className="h-4 w-4 text-primary/70" />
+                    <ArrowLeft aria-hidden="true" className="h-4 w-4 text-primary/70" />
                   )}
                 </div>
                 <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>

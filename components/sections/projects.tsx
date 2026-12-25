@@ -111,22 +111,23 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent z-10" />
         <Image
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} project preview`}
           fill
+          sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         
         {/* Category badge */}
         <div className="absolute top-4 left-4 z-20">
-          <span className="px-3 py-1 text-xs font-medium rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-white/80">
+          <span className="px-3 py-1 text-xs font-medium rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-white">
             {project.category}
           </span>
         </div>
 
         {/* Result badge */}
         <div className="absolute top-4 right-4 z-20">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30">
-            <ResultIcon className="w-4 h-4 text-primary" />
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-primary/30">
+            <ResultIcon aria-hidden="true" className="w-4 h-4 text-primary" />
             <span className="text-sm font-semibold text-white">
               {project.result.label}
             </span>
@@ -160,17 +161,19 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
         <Button
           asChild
           variant="outline"
-          className="w-full sm:w-auto group/btn border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-primary/10"
+          className="w-full h-11 sm:w-auto group/btn border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-primary/10"
         >
           {isExternalLink ? (
             <a href={project.link} target="_blank" rel="noopener noreferrer">
               <span>View Case Study</span>
-              <ArrowUpRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <span className="sr-only"> — {project.title} (opens in new tab)</span>
             </a>
           ) : (
             <Link href={project.link}>
               <span>Start a Similar Project</span>
-              <ArrowUpRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              <span className="sr-only"> for {project.title}</span>
             </Link>
           )}
         </Button>
@@ -181,7 +184,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="projects" className="relative scroll-mt-24 py-24 lg:py-32 overflow-hidden">
       {/* Background elements */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-1/4 -right-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -200,7 +203,7 @@ export function Projects() {
           <span className="inline-block px-4 py-1.5 mb-4 text-xs font-medium tracking-wider uppercase rounded-full bg-primary/10 text-primary border border-primary/20">
             Featured Work
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-balance text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Projects that{" "}
             <span className="text-gradient">deliver results</span>
           </h2>
@@ -237,11 +240,11 @@ export function Projects() {
           <Button
             asChild
             size="lg"
-            className="bg-primary text-primary-foreground glow hover:bg-primary/90"
+            className="h-11 bg-primary text-primary-foreground glow hover:bg-primary/90"
           >
             <Link href="/#contact">
               Start a Project
-              <ArrowUpRight className="ml-2 h-4 w-4" />
+              <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </motion.div>
