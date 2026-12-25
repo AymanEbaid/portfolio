@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { toast } from "sonner";
 import {
   Send,
   Mail,
@@ -14,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Toaster } from "@/components/ui/sonner";
 import {
   Select,
   SelectContent,
@@ -70,32 +75,68 @@ const projectTypes = [
   "Other",
 ];
 
+const requiredString = (message: string) =>
+  z.string({ required_error: message, invalid_type_error: message });
+
+const contactFormSchema = z.object({
+  name: requiredString("Please enter your name.")
+    .trim()
+    .min(2, "Please enter your name (at least 2 characters).")
+    .max(100, "Name must be 100 characters or fewer."),
+  email: requiredString("Email is required.")
+    .trim()
+    .min(1, "Email is required.")
+    .max(254, "Email must be 254 characters or fewer.")
+    .email("Please enter a valid email address."),
+  projectType: requiredString("Please select a project type.")
+    .trim()
+    .min(1, "Please select a project type."),
+  message: requiredString("Please tell me about your project.")
+    .trim()
+    .min(10, "Please share a few more details (at least 10 characters).")
+    .max(5000, "Message must be 5,000 characters or fewer."),
+  website: z.string().max(200).optional(),
+});
+
+type ContactFormValues = z.infer<typeof contactFormSchema>;
+type ContactFieldName = "name" | "email" | "projectType" | "message";
+
+type ContactApiResponse = {
+  message?: string;
+  errors?: Partial<Record<ContactFieldName, string>>;
+};
+
+const CONTACT_FIELDS: ContactFieldName[] = [
+  "name",
+  "email",
+  "projectType",
+  "message",
+];
+
 export function Contact() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [selectedProjectType, setSelectedProjectType] = useState("");
   const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      projectType: "",
+      message: "",
+      website: "",
+    },
+  });
+
+  const onSubmit = async (values: ContactFormValues) => {
     setSubmitError("");
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const payload = {
-      name: String(formData.get("name") ?? "").trim(),
-      email: String(formData.get("email") ?? "").trim(),
-      projectType: selectedProjectType.trim(),
-      message: String(formData.get("message") ?? "").trim(),
-    };
-
-    if (!payload.projectType) {
-      setSubmitError("Please select a project type before sending.");
-      return;
-    }
-
-    setIsSubmitting(true);
 
     try {
       const response = await fetch("/api/contact", {
@@ -103,28 +144,44 @@ export function Contact() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(values),
       });
 
-      const result = (await response.json()) as { message?: string };
+      const result = (await response.json().catch(() => null)) as
+        | ContactApiResponse
+        | null;
 
       if (!response.ok) {
-        setSubmitError(result.message ?? "Failed to send your message.");
+        if (result?.errors) {
+          for (const field of CONTACT_FIELDS) {
+            const message = result.errors[field];
+            if (message) {
+              setError(field, { type: "server", message });
+            }
+          }
+        }
+
+        const errorMessage =
+          result?.message ?? "We couldn't send your message. Please try again.";
+        setSubmitError(errorMessage);
+        toast.error(errorMessage);
         return;
       }
 
-      form.reset();
-      setSelectedProjectType("");
+      reset();
       setIsSubmitted(true);
+      toast.success("Message sent! I'll get back to you within 24 hours.");
     } catch {
-      setSubmitError("Something went wrong while sending your message.");
-    } finally {
-      setIsSubmitting(false);
+      const errorMessage =
+        "Couldn't reach the server. Please check your connection and try again.";
+      setSubmitError(errorMessage);
+      toast.error(errorMessage);
     }
   };
 
   return (
     <section id="contact" className="relative py-24 lg:py-32">
+      <Toaster position="top-center" richColors />
       {/* Background Effects */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
@@ -186,7 +243,11 @@ export function Contact() {
                     </p>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="relative space-y-6">
+                  <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    noValidate
+                    className="relative space-y-6"
+                  >
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div className="space-y-2">
                         <label
@@ -197,11 +258,23 @@ export function Contact() {
                         </label>
                         <Input
                           id="name"
-                          name="name"
                           placeholder="John Doe"
-                          required
+                          aria-required="true"
+                          aria-invalid={errors.name ? true : undefined}
+                          aria-describedby={
+                            errors.name ? "name-error" : undefined
+                          }
                           className="border-white/10 bg-white/5 placeholder:text-muted-foreground/50 focus:border-primary/50 focus:ring-primary/20"
+                          {...register("name")}
                         />
+                        {errors.name ? (
+                          <p
+                            id="name-error"
+                            className="text-sm text-destructive"
+                          >
+                            {errors.name.message}
+                          </p>
+                        ) : null}
                       </div>
                       <div className="space-y-2">
                         <label
@@ -212,12 +285,24 @@ export function Contact() {
                         </label>
                         <Input
                           id="email"
-                          name="email"
                           type="email"
                           placeholder="john@example.com"
-                          required
+                          aria-required="true"
+                          aria-invalid={errors.email ? true : undefined}
+                          aria-describedby={
+                            errors.email ? "email-error" : undefined
+                          }
                           className="border-white/10 bg-white/5 placeholder:text-muted-foreground/50 focus:border-primary/50 focus:ring-primary/20"
+                          {...register("email")}
                         />
+                        {errors.email ? (
+                          <p
+                            id="email-error"
+                            className="text-sm text-destructive"
+                          >
+                            {errors.email.message}
+                          </p>
+                        ) : null}
                       </div>
                     </div>
 
@@ -228,24 +313,47 @@ export function Contact() {
                       >
                         Project Type
                       </label>
-                      <Select
-                        value={selectedProjectType}
-                        onValueChange={setSelectedProjectType}
-                      >
-                        <SelectTrigger
-                          id="project-type"
-                          className="w-full border-white/10 bg-white/5 focus:border-primary/50 focus:ring-primary/20"
+                      <Controller
+                        control={control}
+                        name="projectType"
+                        render={({ field }) => (
+                          <Select
+                            value={field.value}
+                            onValueChange={field.onChange}
+                          >
+                            <SelectTrigger
+                              id="project-type"
+                              aria-required="true"
+                              aria-invalid={
+                                errors.projectType ? true : undefined
+                              }
+                              aria-describedby={
+                                errors.projectType
+                                  ? "project-type-error"
+                                  : undefined
+                              }
+                              className="w-full border-white/10 bg-white/5 focus:border-primary/50 focus:ring-primary/20"
+                            >
+                              <SelectValue placeholder="Select a project type" />
+                            </SelectTrigger>
+                            <SelectContent className="border-white/10 bg-background/95 backdrop-blur-xl">
+                              {projectTypes.map((type) => (
+                                <SelectItem key={type} value={type}>
+                                  {type}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                      {errors.projectType ? (
+                        <p
+                          id="project-type-error"
+                          className="text-sm text-destructive"
                         >
-                          <SelectValue placeholder="Select a project type" />
-                        </SelectTrigger>
-                        <SelectContent className="border-white/10 bg-background/95 backdrop-blur-xl">
-                          {projectTypes.map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                          {errors.projectType.message}
+                        </p>
+                      ) : null}
                     </div>
 
                     <div className="space-y-2">
@@ -257,11 +365,38 @@ export function Contact() {
                       </label>
                       <Textarea
                         id="message"
-                        name="message"
                         placeholder="Tell me about your project, goals, and timeline..."
                         rows={5}
-                        required
+                        aria-required="true"
+                        aria-invalid={errors.message ? true : undefined}
+                        aria-describedby={
+                          errors.message ? "message-error" : undefined
+                        }
                         className="resize-none border-white/10 bg-white/5 placeholder:text-muted-foreground/50 focus:border-primary/50 focus:ring-primary/20"
+                        {...register("message")}
+                      />
+                      {errors.message ? (
+                        <p
+                          id="message-error"
+                          className="text-sm text-destructive"
+                        >
+                          {errors.message.message}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {/* Honeypot field for bots; hidden from users and assistive tech */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+                    >
+                      <label htmlFor="website">Leave this field empty</label>
+                      <input
+                        id="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        {...register("website")}
                       />
                     </div>
 
@@ -269,6 +404,7 @@ export function Contact() {
                       type="submit"
                       size="lg"
                       disabled={isSubmitting}
+                      aria-busy={isSubmitting}
                       className="w-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:bg-primary/90 hover:shadow-primary/40"
                     >
                       {isSubmitting ? (
@@ -276,6 +412,7 @@ export function Contact() {
                           <svg
                             className="h-4 w-4 animate-spin"
                             viewBox="0 0 24 24"
+                            aria-hidden="true"
                           >
                             <circle
                               className="opacity-25"
@@ -303,7 +440,12 @@ export function Contact() {
                     </Button>
 
                     {submitError ? (
-                      <p className="text-sm text-destructive">{submitError}</p>
+                      <p
+                        role="alert"
+                        className="text-sm text-destructive"
+                      >
+                        {submitError}
+                      </p>
                     ) : null}
                   </form>
                 )}
