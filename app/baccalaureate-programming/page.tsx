@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AuthorityBar } from "@/components/pages/baccalaureate/AuthorityBar";
 import { BacCta } from "@/components/pages/baccalaureate/bac-cta";
 import { BacFaq } from "@/components/pages/baccalaureate/bac-faq";
@@ -12,10 +13,13 @@ import { TeachingMethod } from "@/components/pages/baccalaureate/teaching-method
 import { Footer } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "مادة البرمجة للبكالوريا | أيمن محمد",
   description:
     "صفحة مخصصة لمساعدة طلاب البكالوريا على فهم مادة البرمجة من الصفر والاستعداد للاختبارات بأسلوب منظم وتطبيق عملي ومتابعة مستمرة.",
+  alternates: {
+    canonical: "/baccalaureate-programming",
+  },
 };
 
 export default function BaccalaureateProgrammingPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Footer } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
 import { MentorshipCta } from "@/components/pages/mentorship/mentorship-cta";
@@ -8,10 +9,13 @@ import { ProgramAbout } from "@/components/pages/mentorship/program-about";
 import { Technologies } from "@/components/pages/mentorship/technologies";
 import { WhyLearn } from "@/components/pages/mentorship/why-learn";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Full Stack Mentorship | Ayman Mohamed",
   description:
     "Private full stack mentorship focused on practical learning, code reviews, real-world projects, and career-ready growth.",
+  alternates: {
+    canonical: "/fullstack-mentorship",
+  },
 };
 
 export default function FullStackMentorshipPage() {

@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://aymanmohamed.dev'),
   title: 'Ayman Mohamed | Full-Stack Developer',
   description: 'Building scalable digital products with React & Laravel. I help startups and businesses turn complex ideas into high-performance web applications.',
   keywords: ['Full-Stack Developer', 'React', 'Next.js', 'Laravel', 'Web Development', 'SaaS', 'API Development'],
